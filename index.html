@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Hermes AI — Powered by RDX</title>
+    <style>
+        :root {
+            --rdx-primary: #0065ff;
+            --rdx-accent: #00d4ff;
+            --rdx-dark: #050507;
+            --rdx-card: #0f0f14;
+            --rdx-card-hover: #16161e;
+            --rdx-text: #ffffff;
+            --rdx-text-dim: #a1a1aa;
+            --rdx-border: #1f1f28;
+            --rdx-glow: rgba(0, 101, 255, 0.4);
+            --rdx-accent-glow: rgba(0, 212, 255, 0.3);
+            --telegram: #0088cc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html { scroll-behavior: smooth; overflow-x: hidden; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--rdx-dark); color: var(--rdx-text);
+            min-height: 100vh; line-height: 1.6; overflow-x: hidden;
+            font-size: 16px;
+        }
+
+        img, embed, iframe, video, object {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        button, .btn-primary, .btn-outline, .btn-nav, .telegram-badge, .feature-btn, .btn-telegram, .btn-outline-telegram, .footer-telegram {
+            min-width: 44px;
+            min-height: 44px;
+        }
+
+        .mesh {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            background-attachment: fixed;
+            background:
+                radial-gradient(circle at 15% 25%, rgba(0, 101, 255, 0.12) 0%, transparent 35%),
+                radial-gradient(circle at 85% 75%, rgba(0, 212, 255, 0.08) 0%, transparent 35%),
+                radial-gradient(circle at 50% 50%, rgba(0, 101, 255, 0.03) 0%, transparent 50%);
+        }
+
+        .watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 14rem;
+            font-weight: 900;
+            color: rgba(0, 101, 255, 0.025);
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: 0;
+            user-select: none;
+        }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 6%;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--rdx-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-mark {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--rdx-primary), var(--rdx-accent));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1rem;
+            color: #fff;
+            box-shadow: 0 0 20px rgba(0, 101, 255, 0.4);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--rdx-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--rdx-accent);
+        }
+
+        .btn-nav {
+            background: var(--rdx-primary);
+            color: #fff;
+            padding: 0.6rem 1.25rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            box-shadow: 0 0 15px rgba(0, 101, 255, 0.3);
+        }
+
+        .btn-nav:hover {
+            background: var(--rdx-accent);
+            box-shadow: 0 0 25px rgba(0, 212, 255, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 6rem 5% 4rem;
+            max-width: 1100px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 .rdx {
+            color: var(--rdx-accent);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--rdx-muted);
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--rdx-primary), var(--rdx-accent));
+            color: #fff;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(0, 101, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--rdx-text);
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            border: 1px solid var(--rdx-border);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--rdx-primary);
+            color: var(--rdx-primary);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 5%;
+            background: var(--rdx-card);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-header p {
+            color: var(--rdx-muted);
+            font-size: 1.1rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--rdx-border);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--rdx-primary), var(--rdx-accent));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--rdx-primary);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(0, 101, 255, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.25rem;
+            color: var(--rdx-accent);
+            font-size: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .feature-card p {
+            color: var(--rdx-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* RDX Brand Section */
+        .brand-section {
+            padding: 5rem 5%;
+            background: linear-gradient(180deg, var(--rdx-dark) 0%, #0d0d0d 100%);
+            border-top: 1px solid var(--rdx-border);
+        }
+
+        .brand-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .brand-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0, 101, 255, 0.1);
+            border: 1px solid rgba(0, 101, 255, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            color: var(--rdx-accent);
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 2rem;
+        }
+
+        .brand-content h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .brand-content p {
+            color: var(--rdx-muted);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .watermark {
+            font-size: 8rem;
+            font-weight: 900;
+            color: rgba(0, 101, 255, 0.03);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            white-space: nowrap;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 5%;
+            border-top: 1px solid var(--rdx-border);
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.25rem;
+            color: var(--rdx-accent);
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: var(--rdx-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--rdx-primary);
+        }
+
+        .copyright {
+            color: var(--rdx-muted);
+            font-size: 0.85rem;
+            margin-top: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 300px;
+                height: 100vh;
+                background: var(--rdx-dark);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 2rem;
+                padding: 3rem 2rem;
+                transition: right 0.3s ease;
+                z-index: 1001;
+                border-left: 1px solid var(--rdx-border);
+            }
+
+            .nav-links.open {
+                right: 0;
+            }
+
+            .nav-links li {
+                margin: 0;
+            }
+
+            .nav-links a {
+                font-size: 1.1rem;
+                display: block;
+                padding: 0.5rem 0;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn-primary, .btn-outline {
+                width: 100%;
+                max-width: 320px;
+                text-align: center;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+
+            .brand-content h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="mesh"></div>
+    <div class="watermark">RDX</div>
+
+    <nav>
+        <div class="logo">
+            <div class="logo-mark">RDX</div>
+            <span>HERMES AI</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#download">Download</a></li>
+            <li><a href="#telegram">Telegram</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="https://t.me/rdxdangeer02" class="telegram-badge" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M7.43 19.53c-1.13-.45-1.95-1.72-1.7-2.85.17-.75.97-2.37 2.12-3.63 1.48-1.61 4.65-3.57 8.49-1.77 1.27.59 2.62.97 3.99.97 2.01 0 4.12-1.17 4.96-2.53.74-1.21.45-2.7-.78-3.79-2.88-2.53-7.61-2.53-10.49 0-1.12.98-2.19 2.16-2.01 3.5.14 1.05 1.84 2.25 2.82 2.25 2.34 0 7.25-2.17 8.49-3.77 1.35-1.74 1.4-4.24.23-6.53-1.13-2.21-4.12-3.6-6.93-2.51-2.47.96-4.16 3.39-4.76 6.11-.25 1.16-.45 2.33-.27 3.51.24 1.52 2.61 2.53 4.16 1.36 1.42-1.07 3.43-2.29 5.4-3.14 1.49-.64 3.05-.91 4.61-.83 2.94.14 5.84 1.28 6.54 3.56.26.84.42 1.72.42 2.62 0 2.84-1.84 5.43-4.65 6.73-1.51.71-3.11 1.06-4.73 1.11-2.44.07-4.88-1.04-5.57-2.24-.87-1.52-1.42-3.13-1.37-4.81.04-1.45 1.38-2.6 2.81-3.08" fill="currentColor"/></svg><div><span>Chat on Telegram</span><strong>@rdxdangeer02</strong></div></a><a href="#" class="btn-nav">Get Started</a>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-badge">💬 Telegram: @rdxdangeer02</div>
+        <h1>The Future of AI <span class="rdx">is RDX</span></h1>
+        <p>Hermes AI — a professional-grade assistant engineered by <strong>RDX</strong>. Voice wake-word, Android automation, desktop control, and full plugin ecosystem. Built for power users.</p>
+        <div class="hero-actions"><a href="#features" class="btn-primary">Explore All Features</a><a href="#telegram" class="btn-outline">Join Telegram Community</a></div>
+        <div class="hero-stats"><div class="stat"><h4>100%</h4><span>Local & Private</span></div><div class="stat"><h4>6+</h4><span>Automation Tools</span></div><div class="stat"><h4>24/7</h4><span>Wake Word Ready</span></div><div class="stat"><h4>RDX</h4><span>Engineered</span></div></div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="section-header"><h2>All Capabilities</h2><p>Professional AI functions engineered by RDX — click any card to explore</p></div>
+        <div class="features-grid">
+            <div class="feature-card" onclick="location.href='#telegram'"><div class="feature-icon">🎙️</div><h3>Wake Word Detection</h3><p>"Hey Jarvis" local wake-word engine with onnxruntime. Works offline, CPU-only, and active even when your screen is locked.</p><a href="#telegram" class="feature-btn">Activate via Telegram</a></div>
+            <div class="feature-card" onclick="location.href='#features'"><div class="feature-icon">📱</div><h3>Android Automation</h3><p>Send SMS, make calls, open WhatsApp, manage clipboard, vibrate, check battery, and browse downloads — all from your Android device.</p><a href="#telegram" class="feature-btn">Get Android APK</a></div>
+            <div class="feature-card" onclick="location.href='#features'"><div class="feature-icon">🖥️</div><h3>Desktop Control</h3><p>Full Windows desktop automation — file control, browser automation, system settings, reminders, and system monitoring.</p><a href="#telegram" class="feature-btn">Desktop Setup</a></div>
+            <div class="feature-card" onclick="location.href='#features'"><div class="feature-icon">🌐</div><h3>Web & Search</h3><p>Integrated web search, YouTube control, flight finder, and browser automation powered by Gemini Live models.</p><a href="#telegram" class="feature-btn">Web Tools</a></div>
+            <div class="feature-card" onclick="location.href='#features'"><div class="feature-icon">🤖</div><h3>Plugin System</h3><p>Extensible plugin architecture — aircraft reports, weather, calendar, Telegram remote, quiz, water reminder, and more.</p><a href="#telegram" class="feature-btn">Browse Plugins</a></div>
+            <div class="feature-card" onclick="location.href='#features'"><div class="feature-icon">🔒</div><h3>Local & Private</h3><p>CPU-first processing. Wake word and speech recognition run locally on your machine. Your data stays yours — always.</p><a href="#telegram" class="feature-btn">Privacy Policy</a></div>
+        </div>
+    </section>
+
+    <section class="brand-section" id="telegram">
+        <div class="brand-content">
+            <div class="brand-badge">Official RDX Channel</div>
+            <h2>Connect with <span class="rdx">RDX</span> on Telegram</h2>
+            <p>Get direct support, APK updates, feature requests, and early access to new Hermes AI builds. Managed personally by <strong>@rdxdangeer02</strong>.</p>
+            <div class="telegram-card">
+                <div class="telegram-header"><svg viewBox="0 0 24 24"><path d="M7.43 19.53c-1.13-.45-1.95-1.72-1.7-2.85.17-.75.97-2.37 2.12-3.63 1.48-1.61 4.65-3.57 8.49-1.77 1.27.59 2.62.97 3.99.97 2.01 0 4.12-1.17 4.96-2.53.74-1.21.45-2.7-.78-3.79-2.88-2.53-7.61-2.53-10.49 0-1.12.98-2.19 2.16-2.01 3.5.14 1.05 1.84 2.25 2.82 2.25 2.34 0 7.25-2.17 8.49-3.77 1.35-1.74 1.4-4.24.23-6.53-1.13-2.21-4.12-3.6-6.93-2.51-2.47.96-4.16 3.39-4.76 6.11-.25 1.16-.45 2.33-.27 3.51.24 1.52 2.61 2.53 4.16 1.36 1.42-1.07 3.43-2.29 5.4-3.14 1.49-.64 3.05-.91 4.61-.83 2.94.14 5.84 1.28 6.54 3.56.26.84.42 1.72.42 2.62 0 2.84-1.84 5.43-4.65 6.73-1.51.71-3.11 1.06-4.73 1.11-2.44.07-4.88-1.04-5.57-2.24-.87-1.52-1.42-3.13-1.37-4.81.04-1.45 1.38-2.6 2.81-3.08" fill="currentColor"/></svg><div><span>Message RDX Directly</span><strong>@rdxdangeer02</strong></div></div>
+                <div class="telegram-actions"><a href="https://t.me/rdxdangeer02" class="btn-telegram" target="_blank" rel="noopener">💬 Open in Telegram</a><a href="https://t.me/rdxdangeer02?text=Hi%20RDX,%20I%20saw%20your%20Hermes%20AI%20project" class="btn-outline-telegram" target="_blank" rel="noopener">Send Message</a></div>
+            </div>
+            <p style="margin-top: 2.5rem; color: var(--rdx-text-dim); font-size: 0.95rem;">Not on Telegram yet? <a href="#" class="btn-outline" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Download Telegram</a></p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand"><div class="logo-mark">RDX</div><span>HERMES AI</span><p class="footer-desc">Professional AI assistant with voice wake-word, automation, and desktop control. Engineered end-to-end by RDX.</p><a href="https://t.me/rdxdangeer02" class="footer-telegram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M7.43 19.53c-1.13-.45-1.95-1.72-1.7-2.85.17-.75.97-2.37 2.12-3.63 1.48-1.61 4.65-3.57 8.49-1.77 1.27.59 2.62.97 3.99.97 2.01 0 4.12-1.17 4.96-2.53.74-1.21.45-2.7-.78-3.79-2.88-2.53-7.61-2.53-10.49 0-1.12.98-2.19 2.16-2.01 3.5.14 1.05 1.84 2.25 2.82 2.25 2.34 0 7.25-2.17 8.49-3.77 1.35-1.74 1.4-4.24.23-6.53-1.13-2.21-4.12-3.6-6.93-2.51-2.47.96-4.16 3.39-4.76 6.11-.25 1.16-.45 2.33-.27 3.51.24 1.52 2.61 2.53 4.16 1.36 1.42-1.07 3.43-2.29 5.4-3.14 1.49-.64 3.05-.91 4.61-.83 2.94.14 5.84 1.28 6.54 3.56.26.84.42 1.72.42 2.62 0 2.84-1.84 5.43-4.65 6.73-1.51.71-3.11 1.06-4.73 1.11-2.44.07-4.88-1.04-5.57-2.24-.87-1.52-1.42-3.13-1.37-4.81.04-1.45 1.38-2.6 2.81-3.08" fill="currentColor"/></svg> @rdxdangeer02</a></div>
+            <div class="footer-col"><h4>Product</h4><ul><li><a href="#features">Features</a></li><li><a href="#">Download APK</a></li><li><a href="#">Desktop App</a></li><li><a href="#">Plugins</a></li></ul></div>
+            <div class="footer-col"><h4>Connect</h4><ul><li><a href="https://t.me/rdxdangeer02" target="_blank" rel="noopener">Telegram: @rdxdangeer02</a></li><li><a href="#">Support</a></li><li><a href="#">Discord</a></li><li><a href="#">GitHub</a></li></ul></div>
+            <div class="footer-col"><h4>Legal</h4><ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li><li><a href="#">License</a></li><li><a href="#">Refund Policy</a></li></ul></div>
+        </div>
+        <div class="footer-bottom"><div class="footer-copy">&copy; 2026 <strong>RDX</strong> Jarvis AI. All rights reserved.<br>Made with ⚡ by <strong>@rdxdangeer02</strong></div><div style="font-size: 0.85rem; color: var(--rdx-text-dim);">Hermes AI Framework • RDX Engineering</div></div>
+    </footer>
+</body>
+</html>
